@@ -12,11 +12,11 @@ Version 0.7.2 lets every user choose **Gemini, MAI Transcribe or Soniox** in
 Laberbacke account on this Mac, including after restarting or signing out.
 Another account keeps its own selection.
 
-Audio streams directly from your Mac to the selected provider while you speak.
-Your Laberbacke account supplies short-lived access; permanent provider keys stay
-on the server. Active dictations finish on their original model. New recordings
-and audio reprocessing use your current choice. Without a personal choice, the
-shared administrator default applies; Soniox uses the European Union region.
+New recordings use your chosen provider or the administrator’s default. Audio
+streams directly from your Mac. If the provider cannot connect or stops
+responding, Laberbacke 0.7.11 can send the same recording to another provider
+to finish it. This also applies when retrying a saved recording. Your account
+supplies short-lived access. Permanent keys stay on the server.
 
 [**Download the latest release**](../../releases/latest)
 
@@ -38,6 +38,13 @@ account. This comparison is about published pricing; Wispr's recognition
 speed and quality have not been measured against this build.
 
 Soniox pricing source: [Soniox API pricing](https://soniox.com/pricing).
+
+### New in 0.7.11 — Recover dictations during a provider outage
+
+When a speech service stalls, Laberbacke can try another one automatically.
+Short recordings also leave the retry queue sooner. If Chrome or Claude holds
+Secure Input in the background, Laberbacke can paste through the Edit menu.
+Password fields stay protected. [Read the 0.7.11 release notes](../../releases/tag/v0.7.11).
 
 ### New in 0.7.7 — Recover a dictation that stalls
 
@@ -165,7 +172,7 @@ required for cloud transcription. Builds are self-signed and not notarized; foll
 The MAI option is a **Microsoft public preview without an SLA**. Recognition
 quality and time to insertion depend on the recording, network and target app.
 No universal millisecond latency is promised. The privacy notice inside the app
-describes audio sent to the selected provider, filtered recognition hints, local storage
+describes audio sent to the selected and fallback providers, filtered recognition hints, local storage
 and optional text processing. Older installations keep their previous speech
 path until updated.
 
