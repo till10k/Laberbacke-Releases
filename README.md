@@ -9,20 +9,17 @@ Your dictionary helps with names and technical terms in German and English.
 
 [**Download the latest release**](https://github.com/till10k/Laberbacke-Releases/releases/latest) · [Installation](#installation) · [Privacy](#privacy)
 
-## What changed in 0.8.0
+## What changed in 0.9.0
 
-- **Keep talking past 30 minutes.** The automatic cutoff is gone. Laberbacke
-  renews the live connection in the background. Long recordings still need
-  enough memory and storage on your Mac.
-- **Start the next dictation as soon as the microphone is free.** Laberbacke
-  can finish preparing the previous recording in the background. If you quit
-  just after releasing the key, the app waits for that last recording to finish.
-- **Recover a dropped connection.** Laberbacke can reconnect while you speak,
-  start a retry sooner and resend large recordings in sections. Press Escape
-  to cancel processing, even during a stalled upload.
-- **Keep what you just copied.** If you copy something else while Laberbacke
-  prepares to paste, it leaves your new clipboard contents alone and shows your
-  dictation on a card for you to copy.
+- **Quit without losing your last dictation.** Laberbacke saves the recording
+  first. The text appears in history after the next launch.
+- **Keep recordings the service turns down.** If your quota is used up, the
+  recording stays in history and you can retry it.
+- **Keep your words as you said them.** “Sorry”, “ich meine” and “nein” no longer
+  delete the first half of a sentence.
+- **Keep your streak.** Word counts, streak and speed stay when dictations are
+  deleted after 90 days.
+- **The desktop conversation with Gemini is gone.** Dictation works as before.
 
 **Get one finished insertion.** Laberbacke waits for the final sections of a
 long dictation before it pastes. If the destination app doesn't accept the
@@ -33,28 +30,6 @@ timeout. Offline recordings can be transcribed once you're back online with
 the same account. The result goes to history, so it won't appear in a different
 chat. Retries may use additional quota. Time to insertion depends on the
 recording, your connection, the speech service and the receiving app.
-
-## Talk to Gemini about your desktop
-
-Open **Laberbacke → Desktopgespräch mit Gemini …** for a separate voice
-conversation in German. Ask about an open document, check your calendar or
-play a track in Spotify. Use **Rechte einrichten …** to review Mac permissions.
-If your account doesn't include desktop access, you'll need your own Gemini
-API key. Usage then goes through your Google account.
-
-**Hands-free control is on by default.** Gemini can click, type, run scripts
-and send messages. To review clicks, typing and scripts individually, turn off
-**Desktop freihändig steuern** before starting. Laberbacke remembers your choice.
-
-**Close sensitive windows first.** Google receives microphone audio and screen
-images throughout the conversation, even with hands-free control off. Gemini
-can also receive text from supported files in your home folder and iCloud Drive.
-Laberbacke saves notes and summaries locally and shares them with Gemini for
-context in later sessions. **Leeren …** clears the local memory.
-
-Choose **Gespräch starten** to begin and **Gespräch beenden** to stop.
-By default, tapping **Fn three times** starts or ends the conversation.
-You can also say **“Okay, Ende”** to stop.
 
 ## Installation
 
@@ -95,6 +70,8 @@ for details on storage, reporting and deletion.
 
 ## Earlier releases
 
+- [0.8.2](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.8.2) made double-tap Fn lock the microphone on without waiting for a third tap.
+- [0.8.0](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.8.0) removed the 30-minute limit and added recovery for dropped connections.
 - [0.7.12](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.7.12) moved all dictation to Gemini and removed the model picker. Retries now use the same speech service.
 - [0.7.11](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.7.11) expanded Edit menu support for pasting.
 - [0.7.7](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.7.7) improved recovery after a timeout or microphone dropout.
