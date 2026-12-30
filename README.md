@@ -9,17 +9,22 @@ Your dictionary helps with names and technical terms in German and English.
 
 [**Download the latest release**](https://github.com/till10k/Laberbacke-Releases/releases/latest) · [Installation](#installation) · [Privacy](#privacy)
 
-## What changed in 0.9.0
+## What changed in 0.10.0
 
-- **Quit without losing your last dictation.** Laberbacke saves the recording
-  first. The text appears in history after the next launch.
-- **Keep recordings the service turns down.** If your quota is used up, the
-  recording stays in history and you can retry it.
-- **Keep your words as you said them.** “Sorry”, “ich meine” and “nein” no longer
-  delete the first half of a sentence.
-- **Keep your streak.** Word counts, streak and speed stay when dictations are
-  deleted after 90 days.
-- **The desktop conversation with Gemini is gone.** Dictation works as before.
+- **Fewer sentences that say something you didn't.** After you let go of the key,
+  a stronger model compares the text with your whole recording and corrects what
+  was misheard. In 320 real dictations, errors that changed the meaning fell from
+  48 to 23.
+- **Get back what the live connection dropped.** The correction adds missing
+  passages. If it's late or doesn't fit, you get the live text as before.
+- **Keep the end of your last word.** Laberbacke listens for up to 0.2 seconds
+  after you release the key.
+- **A dictionary that leaves correct words alone.** Ordinary words rarely turn
+  into similar names any more.
+
+Your text appears later than in 0.9.0 because of the correction. Dictations longer
+than four minutes keep the live text. The [release notes](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.10.0)
+explain how this was measured.
 
 **Get one finished insertion.** Laberbacke waits for the final sections of a
 long dictation before it pastes. If the destination app doesn't accept the
@@ -56,9 +61,11 @@ dictionary hints, filtered terms from visible windows across your displays
 and a short app description. Those terms can include sensitive information.
 Ordinary dictation takes no screenshots.
 
-Retries can send some or all of the audio to Google again through the operator's
-server, which can retain an encrypted transcript until your Mac confirms it
-was saved or for up to 30 days. Optional GPT rewriting sends text and instructions
+To correct the text, Laberbacke sends the recording and the live text to Google a
+second time through the operator's server. The corrected text is kept there
+encrypted for at most one hour. Retries can also send some or all of the audio
+again; that transcript can stay encrypted on the server until your Mac confirms
+it was saved or for up to 30 days. Optional GPT rewriting sends text and instructions
 to OpenAI through the operator.
 
 History and saved recordings live on your Mac. Your dictionary and learned
@@ -70,6 +77,7 @@ for details on storage, reporting and deletion.
 
 ## Earlier releases
 
+- [0.9.0](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.9.0) saved the last dictation when you quit, kept recordings the service turned down and removed the desktop conversation.
 - [0.8.2](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.8.2) made double-tap Fn lock the microphone on without waiting for a third tap.
 - [0.8.0](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.8.0) removed the 30-minute limit and added recovery for dropped connections.
 - [0.7.12](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.7.12) moved all dictation to Gemini and removed the model picker. Retries now use the same speech service.
