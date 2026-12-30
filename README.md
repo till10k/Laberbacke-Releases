@@ -9,21 +9,25 @@ Your dictionary helps with names and technical terms in German and English.
 
 [**Download the latest release**](https://github.com/till10k/Laberbacke-Releases/releases/latest) · [Installation](#installation) · [Privacy](#privacy)
 
-## What changed in 0.10.0
+## What changed in 0.10.1
 
-- **Fewer sentences that say something you didn't.** After you let go of the key,
-  a stronger model compares the text with your whole recording and corrects what
-  was misheard. In 320 real dictations, errors that changed the meaning fell from
-  48 to 23.
-- **Get back what the live connection dropped.** The correction adds missing
-  passages. If it's late or doesn't fit, you get the live text as before.
-- **Keep the end of your last word.** Laberbacke listens for up to 0.2 seconds
-  after you release the key.
-- **A dictionary that leaves correct words alone.** Ordinary words rarely turn
-  into similar names any more.
+- **Your text is there in 1.6 seconds on average, down from 2.4.** A second model
+  listens while you speak. If both understood the same words, the text appears
+  about 0.6 seconds after you let go of the key. That was the case in 42% of 315
+  real dictations.
+- **Corrections arrive faster, too.** When the models disagree, Laberbacke waits
+  for the correction. It now asks for it twice at the same time and takes the
+  first good answer.
+- **Come back from a break and start talking.** After 15 minutes without input,
+  the closed connection is back within about two seconds of your first key press
+  or click, plus the time to connect. It used to take up to 30 seconds to notice.
+- **Just as accurate as 0.10.0.** On 320 real dictations, the faster way left as
+  many errors that change the meaning as correcting every single one: 21.
 
-Your text appears later than in 0.9.0 because of the correction. Dictations longer
-than four minutes keep the live text. The [release notes](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.10.0)
+The times include an assumed half second for the detour through our server and
+leave out pasting. Dictations longer than 30 seconds usually still wait for the
+correction, and those longer than four minutes keep the live text. The
+[release notes](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.10.1)
 explain how this was measured.
 
 **Get one finished insertion.** Laberbacke waits for the final sections of a
@@ -56,13 +60,14 @@ and waits for dictation and insertion to finish before restarting.
 
 ## Privacy
 
-Ordinary dictation streams audio directly to **Google Gemini**. It sends
-dictionary hints, filtered terms from visible windows across your displays
-and a short app description. Those terms can include sensitive information.
-Ordinary dictation takes no screenshots.
+Ordinary dictation streams audio directly to **Google Gemini**, where two models
+listen at the same time. It sends dictionary hints, filtered terms from visible
+windows across your displays and a short app description. Those terms can include
+sensitive information. Ordinary dictation takes no screenshots.
 
-To correct the text, Laberbacke sends the recording and the live text to Google a
-second time through the operator's server. The corrected text is kept there
+After you let go of the key, Laberbacke also sends the recording and the live text
+to Google through the operator's server, often even if the two models agree. The
+server asks for the correction twice at the same time. The corrected text is kept there
 encrypted for at most one hour. Retries can also send some or all of the audio
 again; that transcript can stay encrypted on the server until your Mac confirms
 it was saved or for up to 30 days. Optional GPT rewriting sends text and instructions
@@ -77,6 +82,7 @@ for details on storage, reporting and deletion.
 
 ## Earlier releases
 
+- [0.10.0](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.10.0) added the correction by a stronger model, which cut errors that change the meaning from 48 to 23 in 320 real dictations.
 - [0.9.0](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.9.0) saved the last dictation when you quit, kept recordings the service turned down and removed the desktop conversation.
 - [0.8.2](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.8.2) made double-tap Fn lock the microphone on without waiting for a third tap.
 - [0.8.0](https://github.com/till10k/Laberbacke-Releases/releases/tag/v0.8.0) removed the 30-minute limit and added recovery for dropped connections.
